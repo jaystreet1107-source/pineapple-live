@@ -27,15 +27,15 @@
 <div class="corner bl">✦</div><div class="corner br">✦</div>
 </header>
 <p style="text-align:center">歌单、凤梨的导听和返场投票，都留在这一页。</p>
-<section class="card"><div class="label">TONIGHT'S MUSIC</div><h2>今晚的歌单</h2><p class="muted">两座城市共用一份歌单，演出前可更新。</p><div id="songs"></div></section>
+<section class="card"><div class="label">TONIGHT'S MUSIC</div><h2>今晚的歌单</h2><p class="muted">深圳、上海共用以下曲目。演出顺序待定，以下排列不分先后。</p><div id="songs"></div></section>
 <section class="card"><div class="label">A NOTE FROM PINEAPPLE</div><h2>听凤梨说</h2><p class="muted">三段声音，陪你走过今晚。</p><div id="guides"></div></section>
-<section class="card"><div class="label">ONE MORE SONG</div><h2>返场由你选</h2><p>选你所在的场次，投票决定当晚的返场曲目。</p><div class="buttons"><button id="sz" aria-pressed="true">深圳 · 12.19</button><button id="sh" aria-pressed="false">上海 · 12.20</button></div><p class="muted" id="chosen"></p><a class="cta" id="vote" aria-disabled="true">投票即将开放</a><p class="muted">每场使用各自的问卷，规则和截止时间以问卷页面为准。</p></section>
+<section class="card"><div class="label">ONE MORE SONG</div><h2>返场由你选</h2><p>如果今晚再唱一首，你想听哪一首？</p><div class="song">Let It Snow</div><div class="song">Les Champs-Élysées</div><p>两场分别计票，请选择你参加的场次。</p><div class="buttons"><button id="sz" aria-pressed="true">深圳 · 12.19</button><button id="sh" aria-pressed="false">上海 · 12.20</button></div><p class="muted" id="chosen"></p><a class="cta" id="vote" aria-disabled="true">投票即将开放</a><p class="muted">每场使用各自的问卷，规则和截止时间以问卷页面为准。</p></section>
 <section class="card"><div class="label">STAY TOGETHER</div><h2>下一次也一起听</h2><p>加入全国现场乐迷群，接收精选 Live 音频和下一场演出的消息。</p><div class="qr" id="qr">群二维码<br>待更新</div><p class="muted">微信群二维码开放后，可长按识别入群。</p></section>
 <footer>PINEAPPLE × JAZZ · CHRISTMAS LIVE 2026</footer></main>
 <script>
 // 正式资料确认后修改这里。空值会显示待更新。
-const data={songs:[],guides:[{title:'开场 · 今晚从这里开始',text:'开场导听即将上线。',audio:''},{title:'中场 · 听到这里',text:'中场导听即将上线。',audio:''},{title:'谢幕 · 谢谢你在现场',text:'谢幕语音即将上线。',audio:''}],votes:{sz:'',sh:''},groupQr:''};
-const songs=document.querySelector('#songs');if(data.songs.length)data.songs.forEach((s,i)=>{const row=document.createElement('div');row.className='song';const n=document.createElement('b');n.textContent=String(i+1).padStart(2,'0');const t=document.createElement('span');t.textContent=s;row.append(n,t);songs.append(row)});else songs.innerHTML='<div class="empty">正式歌单整理中，稍后公布。</div>';
+const data={"songs":["存一束光","海边餐厅","圣诞等不及","万一","正在通话","All I Want for Christmas Is You","Baby, It’s Cold Outside","Have Yourself a Merry Little Christmas","Jingle Bells","Moon Water","Rockin’ Around the Christmas Tree","Santa Baby","Santa Claus Is Coming to Town","The Christmas Song","White Christmas","Winter Wonderland"],"guides":[{"title":"开场 · 今晚从这里开始","text":"开场导听即将上线。","audio":""},{"title":"中场 · 听到这里","text":"中场导听即将上线。","audio":""},{"title":"谢幕 · 谢谢你在现场","text":"谢幕语音即将上线。","audio":""}],"votes":{"sz":"","sh":""},"groupQr":""};
+const songs=document.querySelector('#songs');if(data.songs.length)data.songs.forEach((s,i)=>{const row=document.createElement('div');row.className='song';const n=document.createElement('b');n.textContent='✦';const t=document.createElement('span');t.textContent=s;row.append(n,t);songs.append(row)});else songs.innerHTML='<div class="empty">正式歌单整理中，稍后公布。</div>';
 data.guides.forEach(g=>{const row=document.createElement('div');row.className='guide';const h=document.createElement('strong');h.textContent=g.title;const p=document.createElement('p');p.textContent=g.text;row.append(h,p);if(g.audio){const a=document.createElement('audio');a.controls=true;a.preload='none';a.src=g.audio;row.append(a)}document.querySelector('#guides').append(row)});
 const live=[{city:'深圳 · 12.19',title:'精选 Live 音频',audio:''},{city:'上海 · 12.20',title:'精选 Live 音频',audio:''}];
 const liveCard=document.createElement('section');liveCard.className='card';liveCard.id='recordings';
