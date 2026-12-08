@@ -29,7 +29,7 @@
 <p style="text-align:center">歌单、凤梨的导听和返场投票，都留在这一页。</p>
 <section class="card"><div class="label">TONIGHT'S MUSIC</div><h2>今晚的歌单</h2><p class="muted">深圳、上海共用以下曲目。演出顺序待定，以下排列不分先后。</p><div id="songs"></div></section>
 <section class="card"><div class="label">A NOTE FROM PINEAPPLE</div><h2>听凤梨说</h2><p class="muted">三段声音，陪你走过今晚。</p><div id="guides"></div></section>
-<section class="card"><div class="label">ONE MORE SONG</div><h2>返场由你选</h2><p>如果今晚再唱一首，你想听哪一首？</p><div class="song">Let It Snow</div><div class="song">Les Champs-Élysées</div><p>两场分别计票，请选择你参加的场次。</p><div class="buttons"><button id="sz" aria-pressed="true">深圳 · 12.19</button><button id="sh" aria-pressed="false">上海 · 12.20</button></div><p class="muted" id="chosen"></p><a class="cta" id="vote" aria-disabled="true">为返场投一票</a><p class="muted">每场分别计票。登录后每个账号限投一次，提交后可修改选择；票数与结果将在现场揭晓。</p></section>
+<section class="card"><div class="label">ONE MORE SONG</div><h2>返场由你选</h2><p>如果今晚再唱一首，你想听哪一首？</p><div class="song">Let It Snow</div><div class="song">Les Champs-Élysées</div><p>两场分别计票，请选择你参加的场次。</p><div class="buttons"><button id="sz" aria-pressed="false">深圳 · 12.19</button><button id="sh" aria-pressed="false">上海 · 12.20</button></div><p class="muted" id="chosen" aria-live="polite">请先选择你参加的场次</p><a class="cta" id="vote" aria-disabled="true">选好场次后即可投票</a><p class="muted">每场分别计票。登录后每个账号限投一次，提交后可修改选择；票数与结果将在现场揭晓。</p></section>
 <section class="card"><div class="label">STAY TOGETHER</div><h2>下一次也一起听</h2><p>加入全国现场乐迷群，接收精选 Live 音频和下一场演出的消息。</p><div class="qr" id="qr">群二维码<br>待更新</div><p class="muted">微信群二维码开放后，可长按识别入群。</p></section>
 <footer>PINEAPPLE × JAZZ · CHRISTMAS LIVE 2026</footer></main>
 <script>
@@ -43,6 +43,17 @@ liveCard.innerHTML='<div class="label">AFTER THE SHOW</div><h2>带走一段现�
 live.forEach(item=>{const row=document.createElement('div');row.className='guide';const title=document.createElement('strong');title.textContent=item.city+' · '+item.title;row.append(title);if(item.audio){const player=document.createElement('audio');player.controls=true;player.preload='none';player.src=item.audio;row.append(player)}else{const p=document.createElement('p');p.className='muted';p.textContent='演出后上线';row.append(p)}liveCard.append(row)});
 document.querySelector('#qr').closest('.card').before(liveCard);
 if(data.groupQr){const img=document.createElement('img');img.src=data.groupQr;img.alt='全国现场乐迷群二维码';document.querySelector('#qr').replaceChildren(img)}
-function city(c){for(const id of ['sz','sh'])document.getElementById(id).setAttribute('aria-pressed',String(c===id));document.querySelector('#chosen').textContent='当前选择：'+(c==='sz'?'深圳场':'上海场');const a=document.querySelector('#vote'),url=data.votes[c];a.textContent=url?'为返场投一票':'投票即将开放';a.setAttribute('aria-disabled',String(!url));if(url){a.href=url;a.target='_blank';a.rel='noopener noreferrer'}else a.removeAttribute('href')}for(const id of ['sz','sh'])document.getElementById(id).onclick=()=>city(id);city('sz');
+const voteCities={sz:'深圳',sh:'上海'};
+function city(c){
+  const name=voteCities[c]||'';
+  for(const id of ['sz','sh'])document.getElementById(id).setAttribute('aria-pressed',String(c===id));
+  document.querySelector('#chosen').textContent=name?'当前选择：'+name+'场':'请先选择你参加的场次';
+  const a=document.querySelector('#vote'),url=name?data.votes[c]:'';
+  a.textContent=url?'投'+name+'场返场曲':name?name+'场投票暂未开放':'选好场次后即可投票';
+  a.setAttribute('aria-disabled',String(!url));
+  if(url){a.href=url;a.target='_blank';a.rel='noopener noreferrer'}else a.removeAttribute('href');
+}
+for(const id of ['sz','sh'])document.getElementById(id).onclick=()=>city(id);
+city('');
 </script></html>
 
