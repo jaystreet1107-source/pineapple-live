@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-page-copy="tabTitle">凤梨口袋爵士 · 圣诞现场</title>
+<link rel="preload" as="image" href="./night-preview-jazz-room.webp" fetchpriority="high">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4ead5;color:#173e36;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:600px;margin:auto;padding:18px}header{background:#a83b32;color:#fff5dd;text-align:center;padding:38px 15px;border:9px double #dfbd80}h1,h2{font-family:Georgia,"Songti SC",serif}h1{font-size:clamp(38px,9vw,58px);line-height:1.2;margin:22px 0}h2{font-size:26px;margin:3px 0}.label{font-size:12px;letter-spacing:.16em;font-weight:bold}.card{background:#fffaf0;border:1px solid #d5bd94;padding:22px;margin:18px 0;box-shadow:4px 4px #d8c6a7}.muted{font-size:13px;color:#68776c}.song,.guide{border-top:1px solid #e4d8c3;padding:10px 0}.song b{display:inline-block;width:38px;color:#a83b32}.buttons{display:flex;gap:10px}.buttons button{flex:1;padding:10px;background:transparent;color:#173e36;border:1px solid #173e36;font:inherit}.buttons button[aria-pressed=true]{background:#173e36;color:#fff}.cta{display:block;background:#a83b32;color:#fff;text-align:center;padding:13px;margin-top:16px;text-decoration:none;font-weight:bold}.cta[aria-disabled=true]{background:#999}.empty{background:#eee5d2;padding:12px;font-size:13px}audio{width:100%}.qr{height:145px;width:145px;margin:15px auto;border:1px dashed #b6a884;display:grid;place-items:center;text-align:center;color:#888}.qr img{width:100%;height:100%;object-fit:contain}footer{text-align:center;font-size:12px;padding:18px;color:#68776c}
 .poster{position:relative;overflow:hidden;padding:28px 18px 24px;background:#983f32;border:5px solid #e7d19d;outline:2px solid #983f32;outline-offset:4px;box-shadow:inset 0 0 0 3px #e4c68e,inset 0 0 0 11px #983f32,inset 0 0 0 12px #dcbf88}
@@ -15,7 +16,7 @@ main{max-width:720px;padding:clamp(12px,3vw,23px)}main>p{color:var(--muted);marg
 .buttons button{border-color:#8b9a86;color:var(--ink);border-radius:3px;cursor:pointer}.buttons button[aria-pressed=true]{background:#d8b879;border-color:#d8b879;color:#19261c}.cta{background:#934b3f;color:#fff7e9;border-radius:3px}.cta[aria-disabled=true]{background:#364739;color:#e6ded0}.qr{border-color:#738675;color:#c8c4ad}a:focus-visible,button:focus-visible{outline:2px solid #f9cf86;outline-offset:3px}
 header.poster{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:56px 14px 112px;min-height:clamp(444px,74vw,548px);color:#fff5e3;background:#102119;border:1px solid #9c8257;outline:0;box-shadow:0 18px 44px #030a06a8;overflow:hidden;border-radius:3px}
 .poster:before,.poster:after{display:none}.poster-rule{position:absolute;z-index:2;inset:8px;border:1px solid #d4ae754f;pointer-events:none}
-.hero-art{position:absolute;inset:-29px -12px -38px;z-index:-2;background:#14271d url('./night-preview-jazz-room.webp') center 63%/cover no-repeat;transform:translate3d(calc(var(--pointer-x) * -.38),var(--hero-drift),0) scale(1.025)}
+.hero-art{position:absolute;inset:-29px -12px -38px;z-index:-2;background:#2b171d url('./night-preview-jazz-room.webp') center 63%/cover no-repeat;transform:translate3d(calc(var(--pointer-x) * -.38),var(--hero-drift),0) scale(1.025)}
 .hero-shadow{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0a17138a 0%,#0a17134f 34%,#0a17133f 63%,#0a17138c 100%),radial-gradient(ellipse at 50% 45%,#060c0985 7%,#0717112a 68%,transparent 85%)}
 .hero-copy{position:relative;z-index:3;display:grid;justify-items:center;width:100%;padding-top:16px;text-shadow:0 2px 15px #030a06}.poster .top-line{color:#f0cf91;font-size:clamp(9px,1.7vw,11px);letter-spacing:.17em;white-space:normal}.poster .ribbon{color:#f4dcac;background:none;padding:0 9px;margin-top:20px;font-size:12px;font-weight:600;box-shadow:none;transform:none;letter-spacing:.13em}.poster h1{color:#fff4de;font-size:clamp(38px,9.3vw,66px);line-height:1.11;letter-spacing:.06em;margin:14px 0 9px;text-shadow:0 3px 23px #020905,0 2px 2px #080c08}
 .poster .divider{color:#f0c684;font-size:13px;line-height:1;margin:12px 0}.poster .dates{gap:14px;color:#f7ead3}.poster .dates small,.poster .dates i{color:#efca8f}.poster .dates b{color:inherit}.poster .ticket-foot{color:#dcbd88;letter-spacing:.18em;margin-top:18px;font-size:8px}
@@ -23,14 +24,14 @@ header.poster{position:relative;isolation:isolate;display:flex;align-items:cente
 @media(max-width:480px){header.poster{padding-top:63px;padding-bottom:91px;min-height:414px}.hero-art{background-position:center 62%}.hero-copy{padding-top:9px}.season-layer{top:-8px;width:clamp(90px,27%,117px)}.poster .top-line{max-width:72%;line-height:1.6}.poster .ribbon{font-size:11px;margin-top:13px}.poster .ticket-foot{letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){.hero-art,.season-layer,.season-right{transform:none;will-change:auto}}
 
-/* Christmas palette: garnet is dominant, brass and evergreen are accents. */
+/* Evergreen page backdrop, garnet cards, brass details. */
 :root{--ink:#fbebd7;--gold:#edc78a;--muted:#e3c5ae;--rule:#7d4e43;--surface:#431b23;--bg:#2b1119}
-html{background:#2b1119}
-body{background:radial-gradient(ellipse 86% 570px at 50% 72px,#893b43 0%,#622632 48%,#3d1922 76%,#2b1119 100%)}
+html{background:#0a1510}
+body{background:#0a1510 radial-gradient(76% 560px at 50% 0%,#253427 0%,#122119 57%,#0a1510 100%) no-repeat}
 .card{background:linear-gradient(145deg,#55262d 0%,#3a1821 100%);border-color:#845342;box-shadow:0 12px 30px #19080b76}
 .card h2{color:#fff0d9}.song,.guide{border-color:#74434a}.song b,.label{color:#edc78a}
-header.poster{background:#5c202d;border-color:#ba8c63;box-shadow:0 18px 44px #230911a6}
-.hero-shadow{background:radial-gradient(ellipse at 50% 43%,#2b0c1bb3 3%,#260b1780 41%,transparent 76%),linear-gradient(180deg,#4e14287a 0%,#3d132446 43%,transparent 70%,#2b0e1988 100%)}
+header.poster{background:#2b171d;border-color:#ba8c63;box-shadow:0 18px 44px #230911a6}
+.hero-shadow{background:radial-gradient(ellipse at 50% 43%,#1513179e 3%,#19151864 43%,transparent 78%),linear-gradient(180deg,#20141b75 0%,#19131635 43%,transparent 70%,#20141c75 100%)}
 .poster .top-line,.poster .ribbon,.poster .dates small,.poster .dates i,.poster .ticket-foot{color:#f3d49c}
 .buttons button{border-color:#ba8c63}.buttons button[aria-pressed=true]{background:#244437;border-color:#86a188;color:#fff2d8}
 .cta{background:#84404b;color:#fff1db}.cta[aria-disabled=true]{background:#4c2b32;color:#f0d8bd}
