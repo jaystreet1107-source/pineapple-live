@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#261419">
+<title>盐水凤梨｜加入现场乐迷群</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#211418;color:#fff1d7}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 0,#5b2731,#211418 70%);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:440px;width:100%;padding:clamp(20px,6vw,34px);text-align:center;background:#321c23;border:1px solid #97704e;border-radius:13px;box-shadow:0 14px 40px #10080b75}
+.kicker{color:#edc789;font-size:12px;letter-spacing:.16em}
+h1{margin:10px 0;font:700 clamp(22px,7vw,35px)/1.25 Georgia,"Songti SC",serif}
+p{margin:10px 0}
+#mount{margin:19px auto 10px;max-width:286px}
+#mount img{display:block;width:100%;height:auto;border-radius:8px}
+#feedback,.venues{color:#dfc8ac;font-size:14px}
+.venues{border-top:1px solid #805b47;margin-top:20px;padding-top:12px;letter-spacing:.06em}
+button{margin:10px auto;padding:8px 14px;border:1px solid #bd935b;border-radius:6px;background:#47252d;color:#fff1d7;font:inherit}
+button:focus-visible{outline:2px solid #ffcf86;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">PINEAPPLE × JAZZ · CHRISTMAS LIVE</p>
+  <h1>加入盐水凤梨现场乐迷群</h1>
+  <p><strong>入群后，在群公告中领取</strong><br>今晚歌单、凤梨导听、返场投票和精选 Live</p>
+  <div id="mount"></div>
+  <p id="feedback" role="status">正在加载微信群二维码…</p>
+  <button id="retry" type="button" hidden>重新加载群码</button>
+  <noscript><p>请在微信里打开本页，或请现场工作人员帮忙入群。</p></noscript>
+  <p class="venues">12.19 深圳 · 12.20 上海</p>
+</main>
+<script>
+(() => {
+  const mount=document.getElementById('mount'), feedback=document.getElementById('feedback'), retry=document.getElementById('retry');
+  const root=new URL('../',location.href);
+  const expiredAt=Date.parse('2026-12-16T00:00:00+08:00');
+  const stop=(message)=>{mount.replaceChildren();feedback.textContent=message;retry.hidden=false};
+  async function show(){
+    retry.hidden=true;mount.replaceChildren();feedback.textContent='正在加载微信群二维码…';
+    try{
+      const response=await fetch(new URL('index.html',root),{cache:'no-store'});
+      if(!response.ok)throw Error('source');
+      const match=(await response.text()).match(/^const data=(\{[^\r\n]*\});\s*$/m);
+      const groupQr=match&&JSON.parse(match[1]).groupQr;
+      if(typeof groupQr!=='string'||!groupQr.trim())throw Error('missing');
+      const imageUrl=new URL(groupQr,root);
+      if(imageUrl.protocol!=='https:'||imageUrl.username||imageUrl.password)throw Error('invalid');
+      if(Date.now()>=expiredAt&&/\/wechat-group-(festive-)?20261209\.png$/.test(imageUrl.pathname)){
+        stop('微信群二维码正在更新，可稍后回来，或请现场工作人员帮忙入群。');return;
+      }
+      const img=document.createElement('img');
+      img.alt='盐水凤梨现场乐迷微信群二维码';
+      img.addEventListener('load',()=>{feedback.textContent='微信里长按二维码识别；在电脑上可用微信扫一扫。'},{once:true});
+      img.addEventListener('error',()=>stop('群二维码暂时没加载出来，请重试，或请现场工作人员帮忙入群。'),{once:true});
+      mount.replaceChildren(img);img.src=imageUrl.href;
+    }catch{stop('群二维码暂时没加载出来，请重试，或请现场工作人员帮忙入群。')}
+  }
+  retry.addEventListener('click',show);
+  show();
+})();
+</script>
+</body>
+</html>
