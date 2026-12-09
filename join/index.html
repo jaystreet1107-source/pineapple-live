@@ -4,41 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#ebf1ed">
-<title>盐水凤梨｜加入现场乐迷群</title>
+<meta name="theme-color" content="#430d18">
+<title>盐水凤梨 JAZZ CLUB｜加入现场乐迷群</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--ink:#182b37;--teal:#00666a;--coral:#a01e47;--paper:#fff8e8;--muted:#4e5266}
-html{background:#ebf1ed;color:var(--ink)}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:14px;background:radial-gradient(ellipse at 8% 0,#ffe6d2 0,transparent 55%),radial-gradient(ellipse at 100% 24%,#cfe7e5 0,transparent 54%),#ebf1ed;font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
-main{max-width:480px;width:100%;overflow:hidden;text-align:center;background:#fffdf8;border:1px solid #d6d5c8;border-radius:18px;box-shadow:0 17px 46px #203b3d19}
-.cover{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;background:#f1e8d1}
-.content{padding:clamp(17px,5vw,29px)}
-.kicker{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.17em;margin:0}
-h1{margin:5px 0 8px;font:700 clamp(23px,6.9vw,34px)/1.25 Georgia,"Songti SC",serif;color:var(--ink)}
-p{margin:8px 0}
-.readout{color:var(--coral);font-size:16px}
-.rewards{color:var(--muted);font-size:13px}
-#mount{margin:15px auto 8px;max-width:238px}
-#mount img{display:block;width:100%;height:auto;border-radius:8px}
-#feedback{color:var(--teal);font-size:13px;font-weight:650;margin-bottom:0}
-button{margin:10px auto;padding:8px 14px;border:1px solid var(--teal);border-radius:6px;background:#e4f3ef;color:var(--teal);font:inherit}
-button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+:root{color-scheme:light;--ink:#471321;--red:#812338;--paper:#fff4df;--gold:#d3aa72;--muted:#6b493e}
+html{background:#ecddd2;color:var(--ink)}
+body{margin:0;min-height:100vh;padding:clamp(12px,3.5vw,28px);background:radial-gradient(ellipse at top,#f8e8da 0,#ecddd2 65%);font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:610px;margin:auto;overflow:hidden;background:var(--paper);border-radius:16px;box-shadow:0 18px 45px #48121c20}
+.cover{display:block;width:100%;height:auto;aspect-ratio:978/653;background:#430d18;border-radius:16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.content{padding:clamp(20px,5vw,36px)}
+.kicker{color:var(--red);font-size:11px;font-weight:800;letter-spacing:.23em;margin:0}
+h2{margin:6px 0 15px;padding-bottom:12px;border-bottom:1px solid var(--gold);font:700 clamp(24px,5.8vw,38px)/1.2 Georgia,"Songti SC",serif}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(124px,46%);align-items:center;gap:clamp(12px,3.5vw,28px)}
+p{margin:0}
+.readout{color:var(--red);font-size:clamp(14px,3.5vw,21px);font-weight:750;margin-bottom:9px}
+.rewards{color:var(--muted);font-size:clamp(11px,3vw,15px);line-height:1.65}
+.scan{text-align:center}
+#mount:not(:empty){margin:0 auto 6px;max-width:260px;background:#fff;border:1px solid var(--gold);border-radius:8px;padding:8%}
+#mount img{display:block;width:100%;height:auto;aspect-ratio:1}
+#feedback{color:var(--red);font-size:clamp(11px,2.8vw,14px);font-weight:650;line-height:1.45}
+button{margin:8px auto 0;padding:7px 10px;border:1px solid var(--red);border-radius:6px;background:#fff9ef;color:var(--red);font:inherit;font-size:13px}
+button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:365px){.columns{display:flex;flex-direction:column;align-items:stretch}.scan{width:min(100%,225px);align-self:center}}
 </style>
 </head>
 <body>
 <main>
-  <img class="cover" src="./record-sleeve.webp" alt="" width="1080" height="360">
-  <div class="content">
-  <p class="kicker">PINEAPPLE × JAZZ</p>
-  <h1>加入盐水凤梨现场乐迷群</h1>
-  <p class="readout"><strong>入群后，在群公告中领取</strong></p>
-  <p class="rewards">演出歌单 · 凤梨导听 · 返场投票 · 精选 Live</p>
-  <div id="mount"></div>
-  <p id="feedback" role="status">正在加载微信群二维码…</p>
-  <button id="retry" type="button" hidden>重新加载群码</button>
-  <noscript><p>请在微信里打开本页，或请现场工作人员帮忙入群。</p></noscript>
-  </div>
+  <h1 class="sr-only">盐水凤梨 JAZZ CLUB</h1>
+  <img class="cover" src="./jazz-club-red.webp" alt="" width="978" height="653" fetchpriority="high">
+  <section class="content" aria-labelledby="join-title">
+    <p class="kicker">SIDE B ／ FAN CLUB</p>
+    <h2 id="join-title">加入现场乐迷群</h2>
+    <div class="columns">
+      <div>
+        <p class="readout">入群后，<br>在群公告中领取</p>
+        <p class="rewards">演出歌单 · 凤梨导听<br>返场投票 · 精选 Live</p>
+      </div>
+      <div class="scan">
+        <div id="mount"></div>
+        <p id="feedback" role="status">正在加载微信群二维码…</p>
+        <button id="retry" type="button" hidden>重新加载群码</button>
+      </div>
+    </div>
+    <noscript><p>请在微信里打开本页，或请现场工作人员帮忙入群。</p></noscript>
+  </section>
 </main>
 <script>
 (() => {
@@ -56,14 +67,19 @@ button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
       if(typeof groupQr!=='string'||!groupQr.trim())throw Error('missing');
       const imageUrl=new URL(groupQr,root);
       if(imageUrl.protocol!=='https:'||imageUrl.username||imageUrl.password)throw Error('invalid');
-      if(Date.now()>=expiredAt&&/\/wechat-group-(festive-)?20261209\.png$/.test(imageUrl.pathname)){
+      const isKnownDecemberCode=['wechat-group-20261209.png','wechat-group-festive-20261209.png','join/wechat-group-burgundy-20261209.png'].some(path=>imageUrl.href===new URL(path,root).href);
+      if(Date.now()>=expiredAt&&isKnownDecemberCode){
         stop('微信群二维码正在更新，可稍后回来，或请现场工作人员帮忙入群。');return;
       }
       const img=document.createElement('img');
       img.alt='盐水凤梨现场乐迷微信群二维码';
       img.addEventListener('load',()=>{feedback.textContent='微信里长按二维码识别；在电脑上可用微信扫一扫。'},{once:true});
-      img.addEventListener('error',()=>stop('群二维码暂时没加载出来，请重试，或请现场工作人员帮忙入群。'),{once:true});
-      mount.replaceChildren(img);img.src=imageUrl.href;
+      img.addEventListener('error',()=>{
+        if(isKnownDecemberCode&&img.src!==imageUrl.href){img.src=imageUrl.href;return}
+        stop('群二维码暂时没加载出来，请重试，或请现场工作人员帮忙入群。');
+      });
+      mount.replaceChildren(img);
+      img.src=isKnownDecemberCode?new URL('join/wechat-group-burgundy-20261209.png',root).href:imageUrl.href;
     }catch{stop('群二维码暂时没加载出来，请重试，或请现场工作人员帮忙入群。')}
   }
   retry.addEventListener('click',show);
