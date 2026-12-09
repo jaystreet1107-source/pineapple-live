@@ -36,11 +36,37 @@
 // 正式资料确认后修改这里。空值会显示待更新。
 const data={"songs":["存一束光","海边餐厅","圣诞等不及","万一","正在通话","All I Want for Christmas Is You","Baby, It’s Cold Outside","Have Yourself a Merry Little Christmas","Jingle Bells","Moon Water","Rockin’ Around the Christmas Tree","Santa Baby","Santa Claus Is Coming to Town","The Christmas Song","White Christmas","Winter Wonderland"],"guides":[{"title":"开场 · 今晚从这里开始","text":"开场导听即将上线。","audio":""},{"title":"中场 · 听到这里","text":"中场导听即将上线。","audio":""},{"title":"谢幕 · 谢谢你在现场","text":"谢幕语音即将上线。","audio":""}],"votes":{"sz":"https://wj.qq.com/s2/28980225/cvif/","sh":"https://wj.qq.com/s2/28980347/acyy/"},"groupQr":""};
 const songs=document.querySelector('#songs');if(data.songs.length)data.songs.forEach((s,i)=>{const row=document.createElement('div');row.className='song';const n=document.createElement('b');n.textContent='✦';const t=document.createElement('span');t.textContent=s;row.append(n,t);songs.append(row)});else songs.innerHTML='<div class="empty">正式歌单整理中，稍后公布。</div>';
-data.guides.forEach(g=>{const row=document.createElement('div');row.className='guide';const h=document.createElement('strong');h.textContent=g.title;const p=document.createElement('p');p.textContent=g.text;row.append(h,p);if(g.audio){const a=document.createElement('audio');a.controls=true;a.preload='none';a.src=g.audio;row.append(a)}document.querySelector('#guides').append(row)});
+let hlsReady;
+function attachAudio(parent,src,label){
+ const a=document.createElement('audio');
+ a.controls=true;a.preload='none';a.setAttribute('controlslist','nodownload');a.setAttribute('aria-label',label);
+ const msg=document.createElement('p');msg.className='muted';msg.setAttribute('role','status');
+ const fail=()=>{msg.textContent='暂时无法播放，请刷新页面重试。'};
+ a.addEventListener('error',fail);parent.append(a,msg);
+ if(!/\.m3u8(?:[?#]|$)/i.test(src)||a.canPlayType('application/vnd.apple.mpegurl')){a.src=src;return;}
+ if(!hlsReady)hlsReady=window.Hls?Promise.resolve(window.Hls):new Promise((resolve,reject)=>{
+   const tag=document.createElement('script');
+   tag.src='https://cdn.jsdelivr.net/npm/hls.js@1.6.19/dist/hls.min.js';
+   tag.onload=()=>window.Hls?resolve(window.Hls):reject();tag.onerror=reject;document.head.append(tag);
+ }).catch(err=>{hlsReady=null;throw err;});
+ hlsReady.then(Hls=>{
+   if(!Hls.isSupported()){fail();return;}
+   const h=new Hls();h.on(Hls.Events.ERROR,(_,error)=>{if(error.fatal){h.destroy();fail();}});
+   h.loadSource(src);h.attachMedia(a);
+ }).catch(fail);
+}
+// Temporary synthetic audio only. Real recordings in data always take priority.
+const playbackTestEnabled=true;
+const guideTestSlots=['guide-opening','guide-middle','guide-closing'];
+const liveTestSlots=['live-sz','live-sh'];
+const testAudio=slot=>playbackTestEnabled?'./audio-test/'+slot+'/index.m3u8':'';
+const testNotice='测试音频 · 非正式录音';
+function testMarker(row){const note=document.createElement('p');note.className='muted';note.textContent=testNotice;row.append(note)}
+data.guides.forEach((g,i)=>{const row=document.createElement('div');row.className='guide';const h=document.createElement('strong');h.textContent=g.title;row.append(h);const demo=!g.audio&&guideTestSlots[i]&&testAudio(guideTestSlots[i]);if(demo)testMarker(row);else{const p=document.createElement('p');p.textContent=g.text;row.append(p)}if(g.audio||demo)attachAudio(row,g.audio||demo,g.title);document.querySelector('#guides').append(row)});
 const live=[{city:'深圳 · 12.19',title:'精选 Live 音频',audio:''},{city:'上海 · 12.20',title:'精选 Live 音频',audio:''}];
 const liveCard=document.createElement('section');liveCard.className='card';liveCard.id='recordings';
 liveCard.innerHTML='<div class="label">AFTER THE SHOW</div><h2>带走一段现场</h2><p class="muted">每场精选一段 Live 音频，演出结束后陆续更新。</p>';
-live.forEach(item=>{const row=document.createElement('div');row.className='guide';const title=document.createElement('strong');title.textContent=item.city+' · '+item.title;row.append(title);if(item.audio){const player=document.createElement('audio');player.controls=true;player.preload='none';player.src=item.audio;row.append(player)}else{const p=document.createElement('p');p.className='muted';p.textContent='演出后上线';row.append(p)}liveCard.append(row)});
+live.forEach((item,i)=>{const row=document.createElement('div');row.className='guide';const title=document.createElement('strong');title.textContent=item.city+' · '+item.title;row.append(title);const demo=!item.audio&&liveTestSlots[i]&&testAudio(liveTestSlots[i]);if(demo)testMarker(row);if(item.audio||demo){attachAudio(row,item.audio||demo,item.city+' · '+item.title)}else{const p=document.createElement('p');p.className='muted';p.textContent='演出后上线';row.append(p)}liveCard.append(row)});
 document.querySelector('#qr').closest('.card').before(liveCard);
 if(data.groupQr){const img=document.createElement('img');img.src=data.groupQr;img.alt='全国现场乐迷群二维码';document.querySelector('#qr').replaceChildren(img)}
 const voteCities={sz:'深圳',sh:'上海'};
