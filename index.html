@@ -29,12 +29,14 @@ h1,h2{font-family:var(--serif);font-weight:700;text-wrap:balance}
  isolation:isolate;position:relative;display:grid;place-items:center;text-align:center;
  padding:clamp(64px,16vw,113px) 0 clamp(90px,16vw,103px);min-height:clamp(416px,98vw,612px);
 }
-.stage{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:var(--arc);background:#561d29;
+.stage{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:var(--arc);background:linear-gradient(165deg,#af3e35,#8a2530 52%,#59182a);
  border:1px solid #dfb572;box-shadow:0 9px 22px #05160f4d;pointer-events:none}
 .hero-art,.hero-shadow,.poster-rule{position:absolute}
 .hero-art{inset:-40px -18px -32px;background:url('./night-preview-jazz-room.webp') center 70%/cover no-repeat;
  transform:translate3d(calc(var(--pointer-x)*-.38 + var(--tilt-x)*-.52),calc(var(--hero-drift) + var(--tilt-y)*-.52),0) scale(1.035)}
-.hero-shadow{inset:0;background:radial-gradient(ellipse 65% 57% at 50% 45%,#370e1c83 0%,#310a1661 55%,transparent 100%),linear-gradient(#2e0c180f,#2e0c181a 56%,#280c1785)}
+.hero-shadow{inset:0;background:
+ radial-gradient(ellipse 65% 57% at 50% 45%,#57132373 0%,#50101f52 55%,transparent 100%),
+ linear-gradient(165deg,#e95a3b36 0%,#c9383026 30%,#a923321a 53%,#7313263b 74%,#400f2075 100%)}
 .poster-rule{inset:7px;border-radius:var(--arc);border:1px solid #f9d49073}
 .garland{position:absolute;z-index:3;width:calc(100% + min(9vw,56px));max-width:none;height:auto;top:clamp(-29px,-3.7vw,-10px);left:max(-4.5vw,-28px);pointer-events:none;user-select:none;
  transform:translate3d(calc(var(--pointer-x)*.55 + var(--tilt-x)*.42),calc(var(--sprig-drift)*.47 + var(--pointer-y)*.58 + var(--tilt-y)*.5),0)}
