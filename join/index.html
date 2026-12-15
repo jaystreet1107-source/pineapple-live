@@ -23,6 +23,7 @@ p{margin:0}
 .rewards{color:var(--muted);font-size:clamp(11px,3vw,15px);line-height:1.65}
 .scan{text-align:center}
 #mount:not(:empty){margin:0 auto 6px;max-width:260px;background:#fff;border:1px solid var(--gold);border-radius:8px;padding:8%}
+#mount.padded-code:not(:empty){padding:0;overflow:hidden}
 #mount img{display:block;width:100%;height:auto;aspect-ratio:1}
 #feedback{color:var(--red);font-size:clamp(11px,2.8vw,14px);font-weight:650;line-height:1.45}
 button{margin:8px auto 0;padding:7px 10px;border:1px solid var(--red);border-radius:6px;background:#fff9ef;color:var(--red);font:inherit;font-size:13px}
@@ -55,9 +56,20 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 (() => {
   const mount=document.getElementById('mount'), feedback=document.getElementById('feedback'), retry=document.getElementById('retry');
   const root=new URL('../',location.href);
-  const expiredAt=Date.parse('2026-12-16T00:00:00+08:00');
+  const currentCode=new URL('join/wechat-group-burgundy-20261215.png',root);
+  const expiry=Date.parse('2026-12-22T00:00:00+08:00');
+  const expiredMessage='微信群二维码正在更新，可稍后回来，或请现场工作人员帮忙入群。';
+  let timer, activeCode=false;
+  function checkExpiry(){
+    clearTimeout(timer);
+    if(!activeCode)return;
+    const remaining=expiry-Date.now();
+    if(remaining<=0){activeCode=false;stop(expiredMessage);return}
+    timer=setTimeout(checkExpiry,Math.min(remaining,2147483647));
+  }
   const stop=(message)=>{mount.replaceChildren();feedback.textContent=message;retry.hidden=false};
   async function show(){
+    clearTimeout(timer);activeCode=false;mount.classList.remove('padded-code');
     retry.hidden=true;mount.replaceChildren();feedback.textContent='正在加载微信群二维码…';
     try{
       const response=await fetch(new URL('index.html',root),{cache:'no-store'});
@@ -67,21 +79,26 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
       if(typeof groupQr!=='string'||!groupQr.trim())throw Error('missing');
       const imageUrl=new URL(groupQr,root);
       if(imageUrl.protocol!=='https:'||imageUrl.username||imageUrl.password)throw Error('invalid');
-      const isKnownDecemberCode=['wechat-group-20261209.png','wechat-group-festive-20261209.png','join/wechat-group-burgundy-20261209.png'].some(path=>imageUrl.href===new URL(path,root).href);
-      if(Date.now()>=expiredAt&&isKnownDecemberCode){
-        stop('微信群二维码正在更新，可稍后回来，或请现场工作人员帮忙入群。');return;
-      }
+      // During cache propagation an earlier index may still point to the replaced code.
+      const previous=['wechat-group-20261209.png','wechat-group-festive-20261209.png','join/wechat-group-burgundy-20261209.png'];
+      const useCurrent=imageUrl.href===currentCode.href||previous.some(path=>imageUrl.href===new URL(path,root).href);
+      if(useCurrent&&Date.now()>=expiry){stop(expiredMessage);return}
+      if(useCurrent)mount.classList.add('padded-code');
       const img=document.createElement('img');
       img.alt='盐水凤梨现场乐迷微信群二维码';
-      img.addEventListener('load',()=>{feedback.textContent='微信里长按二维码识别；在电脑上可用微信扫一扫。'},{once:true});
+      img.addEventListener('load',()=>{if(img!==mount.firstChild)return;feedback.textContent='微信里长按二维码识别；在电脑上可用微信扫一扫。'},{once:true});
       img.addEventListener('error',()=>{
-        if(isKnownDecemberCode&&img.src!==imageUrl.href){img.src=imageUrl.href;return}
+        if(img!==mount.firstChild)return;
+        activeCode=false;clearTimeout(timer);
         stop('群二维码暂时没加载出来，请重试，或请现场工作人员帮忙入群。');
       });
       mount.replaceChildren(img);
-      img.src=isKnownDecemberCode?new URL('join/wechat-group-burgundy-20261209.png',root).href:imageUrl.href;
+      img.src=useCurrent?currentCode.href:imageUrl.href;
+      activeCode=useCurrent;checkExpiry();
     }catch{stop('群二维码暂时没加载出来，请重试，或请现场工作人员帮忙入群。')}
   }
+  window.addEventListener('pageshow',checkExpiry);
+  document.addEventListener('visibilitychange',checkExpiry);
   retry.addEventListener('click',show);
   show();
 })();
