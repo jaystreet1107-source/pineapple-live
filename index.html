@@ -133,6 +133,7 @@ footer{text-align:center;color:#edcc96;font-size:11px;padding:0 0 16px}
 #encore-note .guide{border-bottom:1px solid var(--line)}
 #encore-note+p+.song{border:0;padding-top:0}
 @media(max-width:355px){.guide-head{font-size:15px}.card h2{letter-spacing:.03em}}
+.audio-retry{background:transparent;border:1px solid var(--brass);border-radius:20px;color:var(--brass);font:inherit;font-size:14px;padding:8px 16px;margin-top:8px;min-height:44px;cursor:pointer}
 </style>
 <main><header class="poster">
 <div class="stage" aria-hidden="true"><div class="hero-art"></div><div class="hero-shadow"></div><div class="poster-rule"></div></div>
@@ -147,7 +148,7 @@ footer{text-align:center;color:#edcc96;font-size:11px;padding:0 0 16px}
 <footer data-page-copy="pageFooter">PINEAPPLE × JAZZ · CHRISTMAS LIVE 2026</footer></main>
 <script>
 // 网页文案由内容编辑页维护；此行需保留为单行 JSON。
-const pageCopy={"tabTitle":"冬日客厅 · 凤梨口袋爵士上海现场","coverBrand":"PINEAPPLE × JAZZ","coverEdition":"CHRISTMAS LIVE 2026","coverArtist":"盐水凤梨 · 凤梨口袋爵士乐队","coverLine1":"一场有你的","coverLine2":"圣诞爵士夜","coverShEn":"SHANGHAI","coverSh":"12.20 上海","coverFoot":"LIVE MUSIC · CHRISTMAS · ONE MORE SONG","intro":"今晚不设中场休息。听语音时，记得戴上耳机哦。","setLabel":"TONIGHT'S MUSIC","setTitle":"今晚的歌单","setIntro":"暂定演出顺序，可能会有变动哦。爵士嘛~你懂的~","setEmpty":"正式歌单整理中，稍后公布。","songMark":"✦","guideLabel":"WELCOME TO THE SHOW","guideTitle":"听凤梨说","guideIntro":"欢迎来到「冬日客厅」！找到座位了吗？","audioFailed":"音频暂时没加载好，请刷新页面再试一次。","voteLabel":"ONE MORE SONG","voteTitle":"安可由你选","voteIntro":"如果还能再唱一首，你想听哪首？","voteOption1":"Let It Snow","voteOption2":"Les Champs-Élysées","voteRules":"每个账号可以投一票，提交后还能改。哪首歌会响起？现场揭晓！","voteShGo":"投一票，选出今晚的安可曲","voteShClosed":"上海场投票暂未开放","liveLabel":"AFTER THE SHOW","liveHeading":"散场之后","liveIntro":"想念今晚的时候，回来听听这段现场吧。","livePending":"演出后上线","pageFooter":"PINEAPPLE × JAZZ · CHRISTMAS LIVE 2026","tiltEyebrow":"✦   小彩蛋","tiltTitle":"试试手机倾斜效果？","tiltDescription":"轻轻倾斜手机，头图里的松枝和背景会错开移动。跳过也能正常浏览。","tiltSkip":"先跳过","tiltAllow":"开启效果","tiltOn":"开启倾斜效果","tiltOff":"关闭倾斜效果","tiltTry":"轻轻倾斜手机即可预览","tiltNoData":"浏览器未提供感应数据，仍可滚动预览","tiltDisabled":"已关闭，滚动视差仍可用","tiltDenied":"未开启感应权限，仍可滚动预览","tiltUnavailable":"此浏览器无法开启感应，仍可滚动预览","navWelcome":"欢迎语","navSongs":"歌单","navVote":"安可投票","navEnd":"散场与 VIP","audioLoading":"正在加载语音…"};
+const pageCopy={"tabTitle":"冬日客厅 · 凤梨口袋爵士上海现场","coverBrand":"PINEAPPLE × JAZZ","coverEdition":"CHRISTMAS LIVE 2026","coverArtist":"盐水凤梨 · 凤梨口袋爵士乐队","coverLine1":"一场有你的","coverLine2":"圣诞爵士夜","coverShEn":"SHANGHAI","coverSh":"12.20 上海","coverFoot":"LIVE MUSIC · CHRISTMAS · ONE MORE SONG","intro":"今晚不设中场休息。听语音时，记得戴上耳机哦。","setLabel":"TONIGHT'S MUSIC","setTitle":"今晚的歌单","setIntro":"暂定演出顺序，可能会有变动哦。爵士嘛~你懂的~","setEmpty":"正式歌单整理中，稍后公布。","songMark":"✦","guideLabel":"WELCOME TO THE SHOW","guideTitle":"听凤梨说","guideIntro":"欢迎来到「冬日客厅」！找到座位了吗？","audioFailed":"音频暂时没加载好，请刷新页面再试一次。","voteLabel":"ONE MORE SONG","voteTitle":"安可由你选","voteIntro":"如果还能再唱一首，你想听哪首？","voteOption1":"Let It Snow","voteOption2":"Les Champs-Élysées","voteRules":"每个账号可以投一票，提交后还能改。哪首歌会响起？现场揭晓！","voteShGo":"投一票，选出今晚的安可曲","voteShClosed":"上海场投票暂未开放","liveLabel":"AFTER THE SHOW","liveHeading":"散场之后","liveIntro":"想念今晚的时候，回来听听这段现场吧。","livePending":"演出后上线","pageFooter":"PINEAPPLE × JAZZ · CHRISTMAS LIVE 2026","tiltEyebrow":"✦   小彩蛋","tiltTitle":"试试手机倾斜效果？","tiltDescription":"轻轻倾斜手机，头图里的松枝和背景会错开移动。跳过也能正常浏览。","tiltSkip":"先跳过","tiltAllow":"开启效果","tiltOn":"开启倾斜效果","tiltOff":"关闭倾斜效果","tiltTry":"轻轻倾斜手机即可预览","tiltNoData":"浏览器未提供感应数据，仍可滚动预览","tiltDisabled":"已关闭，滚动视差仍可用","tiltDenied":"未开启感应权限，仍可滚动预览","tiltUnavailable":"此浏览器无法开启感应，仍可滚动预览","navWelcome":"欢迎语","navSongs":"歌单","navVote":"安可投票","navEnd":"散场与 VIP","audioLoading":"正在加载语音…","audioRetry":"重新加载","audioInterrupted":"网络有点慢，点一下再试试。"};
 window.pineapplePageCopy=pageCopy;
 document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('[data-page-copy]').forEach(el=>{const v=pageCopy[el.dataset.pageCopy];if(typeof v==='string')el.textContent=v;});
@@ -160,15 +161,24 @@ const guideTimes={welcome:'1:00',vote:'0:45',farewell:'0:59',vip:'0:35'};
 const guideFile=src=>/^\.\/audio\/winter-1217\/(welcome|vote|farewell|vip)\/index\.m3u8$/.exec(src)?.[1];
 async function localAudio(src){
  const url=new URL(src,document.baseURI);
- const read=async file=>{
-   const response=await fetch(file,{credentials:'omit'});
-   if(!response.ok)throw Error('Unable to load audio');
-   return response;
+ const read=async (file,format)=>{
+   for(let attempt=0;attempt<3;attempt++){
+     const controller=window.AbortController?new AbortController():null;
+     const timeout=controller?setTimeout(()=>controller.abort(),12000):null;
+     try{
+       const response=await fetch(file,{credentials:'omit',signal:controller?.signal});
+       if(!response.ok)throw Error('Unable to load audio');
+       return await response[format]();
+     }catch(error){
+       if(attempt===2)throw error;
+     }finally{if(timeout)clearTimeout(timeout)}
+     await new Promise(resolve=>setTimeout(resolve,450*(attempt+1)));
+   }
  };
- const list=await (await read(url)).text();
+ const list=await read(url,'text');
  const parts=list.split(/\r?\n/).filter(name=>/^p\d+\.m4s$/.test(name));
  if(!list.includes('#EXT-X-MAP:URI="init.mp4"')||!parts.length)throw Error('Invalid audio playlist');
- const buffers=await Promise.all(['init.mp4',...parts].map(async name=>(await read(new URL(name,url))).arrayBuffer()));
+ const buffers=await Promise.all(['init.mp4',...parts].map(name=>read(new URL(name,url),'arrayBuffer')));
  return URL.createObjectURL(new Blob(buffers,{type:'audio/mp4'}));
 }
 let hlsReady;
@@ -177,14 +187,21 @@ function attachAudio(parent,src,label){
  a.controls=true;a.preload='none';a.setAttribute('controlslist','nodownload');a.setAttribute('aria-label',label);
  a.addEventListener('play',()=>{document.querySelectorAll('audio').forEach(other=>{if(other!==a&&!other.paused)other.pause()})});
  const msg=document.createElement('p');msg.className='muted';msg.setAttribute('role','status');
- const fail=()=>{msg.textContent=pageCopy.audioFailed};
- parent.append(a,msg);
  const bundled=guideFile(src);
- let local=false;
- async function prepare(){
-   if(local)return;
-   local=true;msg.textContent=pageCopy.audioLoading;
-   try{const playable=await localAudio(src);a.preload='metadata';a.src=playable;msg.textContent=''}catch{fail()}
+ const retry=document.createElement('button');retry.type='button';retry.className='audio-retry';retry.hidden=true;
+ retry.textContent=pageCopy.audioRetry;retry.setAttribute('aria-label',pageCopy.audioRetry+' · '+label);
+ const fail=()=>{msg.textContent=bundled?pageCopy.audioInterrupted:pageCopy.audioFailed;retry.hidden=!bundled};
+ parent.append(a,msg,retry);
+ let local=false,loading=false,previous='';
+ retry.addEventListener('click',()=>prepare(true));
+ async function prepare(force=false){
+   if(loading||(local&&!force))return;
+   local=true;loading=true;retry.hidden=true;msg.textContent=pageCopy.audioLoading;
+   try{
+     const playable=await localAudio(src);
+     if(previous)URL.revokeObjectURL(previous);
+     previous=playable;a.preload='metadata';a.src=playable;msg.textContent='';
+   }catch{fail()}finally{loading=false}
  }
  a.addEventListener('error',()=>{if(bundled&&!local)prepare();else fail()});
  if(!/\.m3u8(?:[?#]|$)/i.test(src)||a.canPlayType('application/vnd.apple.mpegurl')){a.src=src;return}
