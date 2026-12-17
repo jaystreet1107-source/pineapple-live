@@ -74,15 +74,6 @@ main>p{margin:22px auto 31px;text-align:center;font-size:clamp(13px,3.3vw,15px);
 }
 .card:nth-of-type(even){border-radius:9px 28px 10px 30px}
 .card:before{content:"";position:absolute;inset:6px;border:1px solid #ffda903c;border-radius:inherit;z-index:-1;pointer-events:none}
-/* A plaid scarf folded across the upper-right corner. */
-.card:after{
- content:"";position:absolute;z-index:1;top:-5px;right:clamp(16px,4.6vw,32px);width:clamp(28px,7.6vw,50px);height:clamp(66px,17vw,94px);
- transform-origin:50% 0;transform:rotate(-9deg);pointer-events:none;
- background:var(--twill),linear-gradient(transparent 64%,#ffe3a7 64% 67%,transparent 67% 70%,#ffe3a7 70% 72%,transparent 72%),
- repeating-linear-gradient(90deg,transparent 0 7px,#2b101a54 7px 13px,#dda6577d 13px 14px,transparent 14px 20px),
- repeating-linear-gradient(0deg,#b82733 0 10px,#8f1f29 10px 19px,#d79f6570 19px 20px);
- border-radius:4px 4px 0 0;clip-path:polygon(0 0,100% 0,100% 98%,90% 98%,87% 83%,83% 98%,69% 98%,66% 83%,63% 98%,53% 98%,50% 83%,47% 98%,35% 98%,32% 83%,29% 98%,16% 98%,13% 83%,10% 98%,0 98%);
-}
 .card .label,.card h2{margin-right:clamp(48px,14vw,88px)}
 .card .label{line-height:1.5;font-size:clamp(10px,2.72vw,13px);text-wrap:balance}
 .card h2{font-size:clamp(24px,6.8vw,32px);letter-spacing:.055em;margin-block:4px 9px;line-height:1.35}
