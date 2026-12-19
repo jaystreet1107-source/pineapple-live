@@ -134,6 +134,23 @@ footer{text-align:center;color:#edcc96;font-size:11px;padding:0 0 16px}
 #encore-note+p+.song{border:0;padding-top:0}
 @media(max-width:355px){.guide-head{font-size:15px}.card h2{letter-spacing:.03em}}
 .audio-retry{background:transparent;border:1px solid var(--brass);border-radius:20px;color:var(--brass);font:inherit;font-size:14px;padding:8px 16px;margin-top:8px;min-height:44px;cursor:pointer}
+.transcript{margin-top:5px;color:var(--cream)}
+.transcript summary{
+ list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6em;
+ min-height:44px;padding:7px 1px;color:var(--brass);font-size:15px;font-weight:600;
+ border-radius:4px;-webkit-tap-highlight-color:#ffdf9922;touch-action:manipulation;
+}
+.transcript summary::-webkit-details-marker{display:none}
+.transcript summary:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.transcript summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+.transcript[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.transcript .less,.transcript[open] .more{display:none}
+.transcript[open] .less{display:inline}
+.transcript .for-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.transcript-copy{border-left:2px solid #e7bc77a6;padding:0 0 0 clamp(12px,3.6vw,20px);margin:3px 0 8px}
+.transcript-copy p{font-size:16px;line-height:1.85;margin:0;overflow-wrap:anywhere}
+.transcript-copy p+p{margin-top:.8em}
+@media(prefers-reduced-motion:no-preference){.transcript summary:after{transition:transform .18s ease}}
 </style>
 <main><header class="poster">
 <div class="stage" aria-hidden="true"><div class="hero-art"></div><div class="hero-shadow"></div><div class="poster-rule"></div></div>
@@ -154,7 +171,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('[data-page-copy]').forEach(el=>{const v=pageCopy[el.dataset.pageCopy];if(typeof v==='string')el.textContent=v;});
 });
 // 正式资料确认后修改这里。空值会显示待更新。
-const data={"songs":["存一束光","海边餐厅","圣诞等不及","万一","正在通话","Baby, It’s Cold Outside","Have Yourself a Merry Little Christmas","Jingle Bells","Moon Water","Rockin’ Around the Christmas Tree","Santa Baby","Santa Claus Is Coming to Town","The Christmas Song","White Christmas","Winter Wonderland"],"guides":[{"id":"welcome","title":"欢迎语","text":"听到喜欢的独奏，别忘了把掌声送给乐手！","audio":"./audio/winter-1217/welcome/index.m3u8"},{"id":"vote","title":"安可投票说明","text":"跟凤梨练一遍，等会儿一起拍手喊 Encore！","audio":"./audio/winter-1217/vote/index.m3u8"},{"id":"farewell","title":"结束语 · 用音乐拥抱你","text":"谢谢你来。愿今晚的歌，陪你暖暖地走回家。","audio":"./audio/winter-1217/farewell/index.m3u8"},{"id":"vip","title":"VIP 签名与合影","text":"别忘了带上 VIP 票袋里的明信片，来找我们签名、合影呀！","audio":"./audio/winter-1217/vip/index.m3u8"}],"votes":{"sh":"https://wj.qq.com/s2/28989392/7tvm/"},"groupQr":"./join/wechat-group-burgundy-20261215.png"};
+const data={"songs":["存一束光","海边餐厅","圣诞等不及","万一","正在通话","Baby, It’s Cold Outside","Have Yourself a Merry Little Christmas","Jingle Bells","Moon Water","Rockin’ Around the Christmas Tree","Santa Baby","Santa Claus Is Coming to Town","The Christmas Song","White Christmas","Winter Wonderland"],"guides":[{"id":"welcome","title":"欢迎语","text":"听到喜欢的独奏，别忘了把掌声送给乐手！","audio":"./audio/winter-1217/welcome/index.m3u8","transcript":"Hello，大家好，我是盐水凤梨！欢迎大家来到林肯爵士乐上海中心，来看我们今年的特别演出，我们的圣诞主题音乐会《冬日客厅》。\n\n好，大家请入座。给大家讲一下接下来会唱什么歌吧。基本上都是圣诞歌曲，当然也会有一些我们的原创歌，就是我自己写的、自己作词作曲的歌。\n\n如果你听到哪首歌中间的 Solo 特别好听，请一定要鼓掌哦！对，请一定要鼓掌。你站起来鼓也行，站到桌子上就不太行。对，就站在原地啊，站在原地给我们的乐手们鼓掌、喝彩，好不好？\n\n希望今天的氛围也可以非常热情。非常开心可以见到你！好的好的，那我们期待演出吧！"},{"id":"vote","title":"安可投票说明","text":"跟凤梨练一遍，等会儿一起拍手喊 Encore！","audio":"./audio/winter-1217/vote/index.m3u8","transcript":"Hello，欢迎大家来到这次的演出！我知道，大家一定都依依不舍，对不对？\n\n没关系，我们现在还有一个 Encore 的机会啊！大家记得要叫「Encore」，不要叫「Uncle」啊！虽然叫「Uncle」，我也会把它听成「Encore」。\n\n我们可以一起拍着手，让「Encore！Encore！Encore！」的声音响彻我们今天的舞台。然后我们就会回来，继续给你演唱一首加赠的歌曲。\n\n没错，奖励时间到！你们想听哪首歌呢？可以在我们的两首歌当中投票啊。然后，就看哪首歌可以胜出喽！\n\n待会儿见，嘿嘿！"},{"id":"farewell","title":"结束语 · 用音乐拥抱你","text":"谢谢你来。愿今晚的歌，陪你暖暖地走回家。","audio":"./audio/winter-1217/farewell/index.m3u8","transcript":"非常感谢大家这次的光临！我现在的心情非常非常激动。啊，对，这是我想象中的心情，因为我还没演这首歌呢。\n\n怎么样啊，今天的歌你们喜欢吗？你们喜欢今天的氛围吗？怎么样呀，你们今天开不开心呢？这是我最最关心的事情。\n\n希望大家可以在这次的特别演出当中，感受到我们想要做这场演出的初衷，就是把大家团结在一起。好像一个拥抱一样，用音乐来拥抱大家，在这个暖暖的冬日，给大家带来暖暖的祝福。\n\n希望大家听完今天的音乐会之后，都可以获得一些能量吧。也希望大家都能留下一个关于这个夜晚的、美好的、美好的记忆，好吗？\n\n那么我们有机会，下次再见！"},{"id":"vip","title":"VIP 签名与合影","text":"别忘了带上 VIP 票袋里的明信片，来找我们签名、合影呀！","audio":"./audio/winter-1217/vip/index.m3u8","transcript":"哦，对了对了，别忘了我们这里还有 VIP 的同学们！你们拿着 VIP 票没有？没错，就是这个 VIP 票。\n\nVIP 票的小包装里面会有一张明信片。大家请拿着明信片来找我和 Alec 老师，我们两个会在上面签名，给大家留念，好不好？\n\n非常感谢大家！来来来，合影留念，带着你们的明信片哦！\n\n希望大家会喜欢这一次的小礼品。我们下次见喽！"}],"votes":{"sh":"https://wj.qq.com/s2/28989392/7tvm/"},"groupQr":"./join/wechat-group-burgundy-20261215.png"};
 const songs=document.querySelector('#songs');if(data.songs.length)data.songs.forEach((s,i)=>{const row=document.createElement('div');row.className='song';const n=document.createElement('b');n.textContent=pageCopy.songMark;const t=document.createElement('span');t.textContent=s;row.append(n,t);songs.append(row)});else{const empty=document.createElement('div');empty.className='empty';empty.textContent=pageCopy.setEmpty;songs.append(empty);}
 // These short guides also work without an external HLS player.
 const guideTimes={welcome:'1:00',vote:'0:45',farewell:'0:59',vip:'0:35'};
@@ -223,7 +240,21 @@ function attachAudio(parent,src,label){
    h.loadSource(src);h.attachMedia(a);
  }).catch(fail);
 }
-function audioRow(container,title,description,src){
+function addTranscript(row,title,script){
+ if(typeof script!=='string'||!script.trim())return;
+ const details=document.createElement('details');details.className='transcript';
+ const summary=document.createElement('summary');
+ for(const [cls,label] of [['more','查看文字版'],['less','收起文字版'],['for-reader',' · '+title]]){
+   const span=document.createElement('span');span.className=cls;span.textContent=label;summary.append(span);
+ }
+ const copy=document.createElement('div');copy.className='transcript-copy';
+ for(const line of script.trim().split(/\r?\n/)){
+   if(!line.trim())continue;
+   const p=document.createElement('p');p.textContent=line.trim();copy.append(p);
+ }
+ details.append(summary,copy);row.append(details);
+}
+function audioRow(container,title,description,src,transcript){
  const row=document.createElement('div');row.className='guide';
  const top=document.createElement('div');top.className='guide-head';
  const h=document.createElement('strong');h.textContent=title;top.append(h);
@@ -232,10 +263,11 @@ function audioRow(container,title,description,src){
  row.append(top);
  if(description){const p=document.createElement('p');p.className='muted';p.textContent=description;row.append(p)}
  if(src)attachAudio(row,src,title);
+ addTranscript(row,title,transcript);
  document.querySelector(container).append(row);
 }
 const guideAreas={welcome:'#guides',vote:'#encore-note',farewell:'#goodnight',vip:'#vip'};
-data.guides.forEach(g=>audioRow(guideAreas[g.id]||'#guides',g.title,g.text,g.audio));
+data.guides.forEach(g=>audioRow(guideAreas[g.id]||'#guides',g.title,g.text,g.audio,g.transcript));
 const live=[{"city":"上海 · 12.20","title":"精选 Live 音频","audio":""}];
 live.forEach(item=>audioRow('#highlights',item.city+' · '+item.title,item.audio?pageCopy.liveIntro:pageCopy.livePending,item.audio));
 const voteLink=document.querySelector('#vote');
